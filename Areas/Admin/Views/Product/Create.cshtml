@@ -1,0 +1,26 @@
+﻿
+@model ProductCreateVM
+
+<div class="container">
+    <div class="row">
+        <form method="post" asp-action="Create" asp-controller="Product" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input asp-for="Name" class="form-control" id="name" placeholder="Name">
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="price">Price</label>
+                <input asp-for="Price" class="form-control" id="price" placeholder="Price">
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="price">Choose Image</label>
+                <input asp-for="Image" class="form-control" id="price" placeholder="Price">
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,39 @@
+﻿@using Furni_AppMPA101
+﻿
+@model List<Blog>
+
+<div class="container mt-3">
+	<div class="row">
+		<a class="btn btn-success" asp-controller="Product" asp-action="Create">Create+</a>
+		<table class="table table-striped">
+			<thead>
+				<tr>
+					<th scope="col">ID</th>
+					<th scope="col">Tittle</th>
+					<th scope="col">Text</th>
+					<th scope="col">EmployeeName</th>
+					<th scope="col">PostedDate</th>
+					<th scope="col">Image</th>
+					<th scope="col">Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (Blog item in Model)
+				{
+					<tr>
+						<th scope="row">@item.Id</th>
+						<td>@item.Tittle</td>
+						<td>@item.Text</td>
+						<td>@item.Employee.FirstName</td>
+						<td>@item.PostedDate</td>
+						<td> <img src="~/assets/images/website-images/@item.ImageUrl" width="40" ,height="40" alt="Alternate Text" /></td>
+						<td>
+							<a class="btn btn-info" asp-controller="Product" asp-action="Update" asp-route-id="@item.Id">Update</a>
+							<a class="btn btn-danger" asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</div>
